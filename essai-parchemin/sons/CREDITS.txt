@@ -1,0 +1,10 @@
+Sons d'instruments de cette page
+
+Flûte, clarinette, violons, violoncelles, timbale, caisse claire, cymbales, triangle :
+VSCO 2 Community Edition, Versilian Studios / Sam Gossner et contributeurs (Ivy Audio / Simon Dalzell). Licence CC0 1.0.
+https://github.com/sgossner/VSCO-2-CE
+
+Piano : Salamander Grand Piano V3 (Yamaha C5), Alexander Holm. Licence CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).
+Copie utilisée : https://github.com/Tonejs/audio
+
+Modifications : extraits raccourcis, volume égalisé, convertis en MP3.
