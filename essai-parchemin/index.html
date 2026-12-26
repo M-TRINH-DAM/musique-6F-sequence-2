@@ -23,7 +23,7 @@ button:hover,.btn:hover{background:#f3dfae}button.on,.pri{background:var(--c);co
 .st{position:absolute;width:100vw;height:100vh}.st img{position:absolute;aspect-ratio:1;user-select:none}.st svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .st svg{-webkit-mask:linear-gradient(90deg,#000 12%,#0000 19% 81%,#000 88%);mask:linear-gradient(90deg,#000 12%,#0000 19% 81%,#000 88%)}.st svg path{fill:none;stroke:var(--enc);stroke-width:1.1;opacity:.28;vector-effect:non-scaling-stroke}
 .st .mot{position:absolute;font:300 1.5vw/1.8 "Playwrite FR Moderne",cursive;opacity:.55;transform:rotate(-5deg);white-space:pre}
-header.haut{position:fixed;top:0;left:0;right:0;z-index:4;display:flex;gap:8px;align-items:center;padding:10px 16px}
+header.haut{position:fixed;top:0;left:0;right:0;z-index:4;display:grid;grid-template-columns:1fr auto auto auto;gap:0 8px;align-items:center;padding:8px 16px}.qui{font:400 17px/1.25 "IM Fell English",serif}.qui i{font-style:normal;white-space:nowrap}header.haut b{grid-area:2/1}header.haut button{grid-row:1/3}
 header.haut b{font:400 20px "IM Fell English",serif;margin-right:auto}header.haut button{padding:.2em .8em;font-size:15px}
 main{position:relative;z-index:1;width:min(60vw,1040px);margin:auto;min-height:100vh;padding:72px 0 108px;display:flex;flex-direction:column;justify-content:center;font-size:calc(clamp(17px,1.32vw,27px)*var(--z,1))}
 main.vient{animation:vient .8s .75s both}main.glisse{animation:vient .4s both}@keyframes vient{from{opacity:0;transform:translateY(10px)}}
@@ -32,11 +32,11 @@ h1{font-size:clamp(38px,4.6vw,86px)}h2{font-size:2.1em;text-align:center}.sous{t
 .cons{text-align:center;font-size:1.12em;padding:.6em 1.5em;margin:0 auto .8em;max-width:42em;background:radial-gradient(closest-side,#ffe99aaa,#ffe99a00)}
 footer.bas{position:fixed;bottom:0;left:0;right:0;z-index:4;display:flex;justify-content:center;gap:10px;padding:10px 16px 14px}footer.bas select{min-height:46px;max-width:44vw;border:1.5px solid var(--enc);border-radius:20px;padding:0 1em;background:var(--sur);font-size:16px}
 .c{text-align:center}.ctr{justify-content:center}.sm{font-size:.84em;color:var(--doux)}.ok{color:var(--ok);font-weight:700}.ko{color:var(--ko);font-weight:700}
-@media(max-width:1000px){main{width:auto;margin:0;padding:calc(30vh + 46px) 18px 110px;justify-content:flex-start;min-height:100vh}#monde{height:calc(30vh + 50px)}#monde::after{content:"";position:absolute;inset:auto 0 0;height:60px;background:linear-gradient(#f8f0e200,#f8f0e2)}.st{height:calc(30vh + 50px)}.st img{max-height:none}.st .mot{font-size:14px}header.haut,footer.bas{background:#f8f0e2}header.haut b{font-size:16px}h2{font-size:1.75em}#monde{position:absolute}}
-@media(max-width:560px){header.haut b{display:none}header.haut{justify-content:flex-end}footer.bas button span{display:none}}
+@media(max-width:1000px){main{width:auto;margin:0;padding:calc(30vh + 46px) 18px 110px;justify-content:flex-start;min-height:100vh}#monde{height:calc(30vh + 50px)}#monde::after{content:"";position:absolute;inset:auto 0 0;height:60px;background:linear-gradient(#f8f0e200,#f8f0e2)}.st{height:calc(30vh + 50px)}.st img{max-height:none}.st .mot{font-size:14px}header.haut,footer.bas{background:#f8f0e2}header.haut b{font-size:16px}header.haut .qui{grid-column:1/-1;font-size:15px}header.haut button{grid-row:2}h2{font-size:1.75em}#monde{position:absolute}}
+@media(max-width:560px){header.haut{padding:8px 12px;gap:4px 6px}header.haut b{font-size:15px}header.haut button{font-size:13px;padding:.2em .7em}footer.bas button span{display:none}}
 </style>
 <div id="monde" aria-hidden="true"><div id="feuille"></div></div>
-<header class="haut"><b>Musique 6e F, séquence 2</b><button id="moins" aria-label="Texte plus petit">A−</button><button id="plus" aria-label="Texte plus grand">A+</button><button id="plein">Plein écran</button></header>
+<header class="haut"><span class="qui">Monsieur TRINH DAM. Éducation musicale, Collège <i>Saint-Michel</i>, Roubaix</span><b>Musique 6e F, séquence 2</b><button id="moins" aria-label="Texte plus petit">A−</button><button id="plus" aria-label="Texte plus grand">A+</button><button id="plein">Plein écran</button></header>
 <main id="coeur"><h1 class="c">Les animaux en musique</h1><p class="c">Le parchemin se déroule…</p></main>
 <footer class="bas"><button id="prec" aria-label="Précédent">‹ <span>Précédent</span></button><select id="aller" aria-label="Aller à une étape"></select><button id="suiv" class="pri" aria-label="Suivant"><span>Suivant</span> ›</button></footer>
 
