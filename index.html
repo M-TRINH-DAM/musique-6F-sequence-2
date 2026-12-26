@@ -70,6 +70,7 @@ p,label,summary,#proj .pr,#proj .pq>b{text-wrap:pretty}
 #vid video{display:block;width:100%;max-height:calc(92vh - 56px);background:#000}
 #vid .son{padding:18px 14px 22px}#vid audio{display:block;width:100%}
 #vid .web iframe{display:block;width:100%;height:min(70vh,calc((94vw)*.5625 + 60px));border:0;background:#fff}
+#vid .vh span{display:flex;gap:10px;align-items:center;flex:none}#vid .vn{color:#cfe3ff;font-size:14px;font-weight:600}
 
 /* ---------- activités sonores ---------- */
 .lr{display:grid;grid-template-columns:110px 1fr;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--m)}
@@ -97,6 +98,7 @@ button,.btn,input,select,textarea,.card,.vc,.rep{border-radius:var(--rd,4px)}
 #vid video{display:block;width:100%;max-height:calc(92vh - 56px);background:#000}
 #vid .son{padding:18px 14px 22px}#vid audio{display:block;width:100%}
 #vid .web iframe{display:block;width:100%;height:min(70vh,calc((94vw)*.5625 + 60px));border:0;background:#fff}
+#vid .vh span{display:flex;gap:10px;align-items:center;flex:none}#vid .vn{color:#cfe3ff;font-size:14px;font-weight:600}
 </style></head><body><div id="app"></div><script id="conf" type="application/json">{"cl": "6F", "pics": {}, "docs": [], "dig": "https://digipad.app/p/1509812/ea682a9e95929", "titre": "Musique 6F séquence 2", "url": "https://m-trinh-dam.github.io/musique-6F-sequence-2/", "police": "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=Atkinson+Hyperlegible:wght@400;700&display=swap", "desc": "Site de classe d'éducation musicale pour la 6F, séquence 2 : les animaux en musique, avec un laboratoire sonore, des percussions corporelles et un jeu de tempo. Journal des séances, fiches interactives, vidéos et auto-évaluation."}</script><script id="etat" type="application/json">{}</script><script id="sons" type="application/json">{}</script><script id="data">const dv=v=>'https://ladigitale.dev/digiview/#/v/'+v;
 const s3=f=>'https://digipad.s3.sbg.io.cloud.ovh.net/1509812/'+f+'.mp4';
 const NOM={},NIV=['NA','ECA','A','A+'];
@@ -517,15 +519,15 @@ window.claude?.hot?.ready?window.claude.hot.ready(go):go(window.claude?.hot?.dat
 /* vidéos et sons : lus dans la page (fenêtre), sans téléchargement ni nouvel onglet
    - fichiers .mp4/.mp3 du Digipad : lecteur intégré ; - Digiview : intégré dans la fenêtre (page en ligne GitHub) */
 {const dlg=document.createElement('dialog');dlg.id='vid';dlg.setAttribute('aria-label','Vidéo');
-dlg.innerHTML='<div class="vh"><b></b><button type="button" aria-label="Fermer">Fermer ✕</button></div><div class="vb"></div>';
+dlg.innerHTML='<div class="vh"><b></b><span><a class="vn" target="_blank" rel="noopener">Nouvel onglet ↗</a><button type="button" aria-label="Fermer">Fermer ✕</button></span></div><div class="vb"></div>';
 document.body.append(dlg);const vb=dlg.querySelector('.vb'),ti=dlg.querySelector('b');
 const fin=()=>{vb.querySelectorAll('video,audio').forEach(m=>{m.pause();m.removeAttribute('src');m.load()});vb.innerHTML=''};
-dlg.querySelector('button').onclick=()=>dlg.close();dlg.addEventListener('close',fin);dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
-const integre=/github\.io$|^127\.0\.0\.1$|^localhost$/.test(location.hostname);
+dlg.querySelector('.vh button').onclick=()=>dlg.close();dlg.addEventListener('close',fin);dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+const integre=true;
 const coupe=()=>{try{if(joueEnCours()){enPause=false;stop();etatLec()}}catch(x){}};
 document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||dlg.contains(a))return;const u=a.href,f=/\.(mp4|webm|mp3|m4a|ogg|wav)(\?|$)/i.test(u),d=/^https:\/\/ladigitale\.dev\/digiview\//.test(u);
  if(!f&&!(d&&integre))return;e.preventDefault();e.stopPropagation();coupe();
- ti.textContent=(a.querySelector('b')||a).textContent.trim();
+ ti.textContent=(a.querySelector('b')||a).textContent.trim();dlg.querySelector('.vn').href=u;
  if(f){const son=/\.(mp3|m4a|ogg|wav)(\?|$)/i.test(u),m=document.createElement(son?'audio':'video');m.controls=true;m.setAttribute('playsinline','');m.setAttribute('controlslist','nodownload');m.preload='metadata';
   m.onerror=()=>{if(!m.getAttribute('src'))return;ti.innerHTML='Ce média ne se lance pas ici. <a href="'+u+'" target="_blank" rel="noopener" style="color:#9cf">L’ouvrir dans un nouvel onglet</a>'};
   vb.className='vb'+(son?' son':'');vb.append(m);m.src=u;dlg.showModal();m.play().catch(()=>{})}
