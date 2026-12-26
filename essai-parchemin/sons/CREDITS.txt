@@ -8,3 +8,7 @@ Piano : Salamander Grand Piano V3 (Yamaha C5), Alexander Holm. Licence CC BY 3.0
 Copie utilisée : https://github.com/Tonejs/audio
 
 Modifications : extraits raccourcis, volume égalisé, convertis en MP3.
+
+Percussions corporelles (dossier son) : github.com/sfzinstruments/body_percussion, licence CC0 1.0.
+Tambour (dossier son) : tom grave joué à la mailloche, Versilian Community Sample Library, github.com/sgossner/VCSL, licence CC0 1.0.
+Coupés, filtrés et mis au même volume.
