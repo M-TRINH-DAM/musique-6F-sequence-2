@@ -1,0 +1,1 @@
+métronome : freesound.org/s/452844 (kooust), licence CC0 ; choisi et fourni par Minh le 28/12/2026. Quatre coups, coupés par scripts/metronome.py.

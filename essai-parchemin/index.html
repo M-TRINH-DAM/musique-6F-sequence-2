@@ -80,6 +80,21 @@ dialog.coin{position:fixed;inset:60px 10px auto auto;margin:0;width:19.3vw;z-ind
 @media(max-width:1000px){#monde{top:80px;height:24vh}.st{height:24vh}#monde::after{height:12px}main{padding-top:calc(24vh + 88px)}}
 @media(max-width:560px){#monde{top:102px}main{padding-top:calc(24vh + 108px)}.reg{flex-wrap:wrap;gap:.2em 1em}.reg label{flex:1 1 100%}.reg output{min-width:3em}.rel{grid-template-columns:minmax(0,1.35fr) minmax(0,1.5fr);gap:.5em 1.1em}.rel button{padding-left:.55em;padding-right:.45em}.rel .g{font-size:.84em}}
 @media(max-width:1000px) and (max-height:500px) and (orientation:landscape){header.haut{padding:3px 12px;gap:0 8px}header.haut .qui{grid-area:1/1;font-size:13px}header.haut b{grid-area:2/1;font-size:13px}header.haut button{grid-row:1/3;min-height:38px}#monde{top:46px}#monde,.st{height:84px}main{padding:132px 18px 70px}footer.bas{padding:4px 12px 6px}footer.bas button,footer.bas select{min-height:40px;padding-top:0;padding-bottom:0}#case{bottom:56px}.pas{margin:.4em 0 .6em}}
+/* lisibilité, 28/12/2026 : tailles, contraste, juste ou faux sans la couleur seule (contrôle : scripts/lisibilite.py) */
+#case small{font-size:14px}.ry i{font-size:max(14px,.8em)}.bcl small,.suivi .sm,.carte small{font-size:max(14px,.76em)}
+.mix>button[aria-pressed=false]{opacity:.75}
+.pts i{width:20px;height:20px;display:grid;place-items:center;color:#fff;font:700 13px/1 Arial,sans-serif}.pts .b::after{content:"✓"}.pts .m::after{content:"✕"}
+@media(max-width:1000px),(pointer:coarse){.fil button,.aid button,.phr button,.lou button,.crb button,.cpt button,.urn button,.labr button,.stu button,.opt button{min-height:44px}.cpt button,.urn button,header.haut button{min-width:44px}.et4 .duo [data-in]{min-width:44px}.carte button{min-height:44px;align-items:center}.tc{min-width:44px;min-height:44px}input[data-tc]{width:26px;height:26px}.crb,.lou .row,.aid .row{gap:8px 6px}input[type=range]{height:44px}.tr select,.stu select,.bcl select,.prof textarea,.alire .lig{min-height:44px}}
+@media(max-width:380px){.zones{grid-template-columns:repeat(3,1fr)!important}}
+@media(max-width:560px){header.haut button{font-size:14px;padding:.2em .6em}.rel .g{font-size:max(14px,.84em)}}
+@media(max-width:1000px) and (max-height:500px) and (orientation:landscape){header.haut button{min-height:38px}header.haut .qui,header.haut b{font-size:14px}}
+/* bandeau, 28/12/2026 : quand on descend, l'en-tête devient une bande de papier ; le texte passe dessous sans se superposer (classe « def » posée au défilement) */
+html{scroll-padding:64px 0 90px}
+header.haut::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--pap) url(img/papier.webp);opacity:0;transition:opacity .2s}
+header.haut::after{content:"";position:absolute;inset:100% 0 auto;height:16px;pointer-events:none;opacity:0;transition:opacity .2s;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 6' preserveAspectRatio='none'%3E%3Cpath d='M0 3C150 1 260 4.500 420 2.800S700 1.600 860 3.200 1080 4.200 1200 2.400' fill='none' stroke='%232a1d2e' stroke-width='1.500' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 -2px/100% 6px no-repeat,linear-gradient(#f8f0e2e6,#f8f0e200)}
+.def header.haut::before,.def header.haut::after{opacity:1}
+@media(min-width:1001px){.def header.haut{padding-top:4px;padding-bottom:4px;grid-template-columns:auto 1fr auto auto auto;gap:0 8px}.def header.haut .qui,.def header.haut b,.def header.haut button{grid-row:1}.def header.haut .qui{grid-column:1}.def header.haut b{grid-column:2;font-size:17px;line-height:1.25}.def header.haut b::before{content:"·";margin:0 .5em 0 .2em}.def header.haut button{min-height:38px}}
+@media(min-width:1001px) and (max-height:760px){main{padding-top:62px;padding-bottom:84px}.pas{margin:.5em 0 .7em}.cons{padding:.35em 1.5em;margin-bottom:.4em}.une .enonce{min-height:0}footer.bas{padding:6px 16px 8px}}
 </style>
 <dialog id="vid" aria-label="Vidéo"><div class="vh"><b></b><a target="_blank" rel="noopener">Ouvrir dans un nouvel onglet</a><button>Fermer</button></div><div class="vb"></div></dialog>
 
@@ -200,6 +215,8 @@ const mel=(n,g)=>{const a=[...Array(n).keys()];let r=[...g].reduce((h,c)=>Math.i
 let tt;const toast=m=>{$('.toast')?.remove();const d=document.createElement('div');d.className='toast';d.setAttribute('role','status');d.textContent=m;document.body.append(d);clearTimeout(tt);tt=setTimeout(()=>d.remove(),3800)};
 
 /* ===== SON (Tone.js) ===== */
+/* vrai métronome mécanique : son/metronome.wav, 4 coups de 0,3 s, licence CC0. Premier temps marqué (a) : même coup, plus fort et plus aigu. S'il manque, le bip reste */
+const toc=async out=>{try{const r=await fetch('son/metronome.wav');if(!r.ok)throw 0;const b=await Tone.getContext().decodeAudioData(await r.arrayBuffer()),v=[1,5].map(x=>new Tone.Volume(x).connect(out));let i=0;I.tic=(t,a)=>new Tone.ToneBufferSource({url:b,playbackRate:a?1.19:1}).connect(v[a?1:0]).start(t,.3*(i++%4),a?.248:.298)}catch{}};
 let I=null,VR=null,seq=null,chr=null,ws=null;
 async function son(){if(!window.Tone){toast('Le module de son n’a pas pu se charger. Vérifie la connexion, puis recharge la page.');throw 0}await Tone.start();if(I){await VR;return I}
  const out=new Tone.Volume(-6).connect(new Tone.Limiter(-1).toDestination()),f=(h,q)=>new Tone.Filter({frequency:h,type:'bandpass',Q:q}).connect(out);
@@ -213,7 +230,7 @@ async function son(){if(!window.Tone){toast('Le module de son n’a pas pu se ch
  tic:(t,a)=>cl.triggerAttackRelease(a?'C6':'G5',.04,t,a?.9:.55),
  perc:{doigts:(n=>t=>n.triggerAttackRelease(.05,t))(br(3200,5,.05,6)),mains:(n=>t=>n.triggerAttackRelease(.1,t))(br(1400,1,.12,8)),poitrine:(n=>t=>n.triggerAttackRelease('A2',.12,t))(mem(2,.16)),cuisses:(n=>t=>n.triggerAttackRelease('E3',.08,t))(mem(0,.08))}};
  /* vrais enregistrements (dossier son, licence CC0) ; si un fichier manque, le son de synthèse reste. Cuisses : synthèse */
- await (VR=Promise.all(Object.entries({tambour:2,pieds:4,mains:4,doigts:4,poitrine:4}).map(async([n,k])=>{try{const B=await Promise.all(Array.from({length:k},(_,i)=>fetch(`son/${n}${i}.wav`).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>Tone.getContext().decodeAudioData(b)))),v=new Tone.Volume({tambour:1,pieds:4,mains:3,doigts:5,poitrine:4}[n]).connect(out);let i=0;I.perc[n]=t=>new Tone.ToneBufferSource(B[i++%k]).connect(v).start(t)}catch{}})));return I}
+ await (VR=Promise.all([toc(out)].concat(Object.entries({tambour:2,pieds:4,mains:4,doigts:4,poitrine:4}).map(async([n,k])=>{try{const B=await Promise.all(Array.from({length:k},(_,i)=>fetch(`son/${n}${i}.wav`).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>Tone.getContext().decodeAudioData(b)))),v=new Tone.Volume({tambour:1,pieds:4,mains:3,doigts:5,poitrine:4}[n]).connect(out);let i=0;I.perc[n]=t=>new Tone.ToneBufferSource(B[i++%k]).connect(v).start(t)}catch{}}))));return I}
 /* vrais instruments enregistrés (dossier sons/, voir CREDITS.txt) ; s'ils ne se chargent pas, les sons de synthèse restent */
 const SONS={fl:'C4 E4 A4 C5 E5 A5 C6 E6 A6 C7',cl:'D3 F3 A#3 D4 F4 A#4 D5 F5 A#5 D6 F6',cor:'C2 E2 G2 B2 D3 F3 G3 A3 B3 D4 F#4 A4 C5 E5 G5 B5 D6',piano:'C2 D#2 F#2 A2 C3 D#3 F#3 A3 C4 D#4 F#4 A4 C5 D#5 F#5 A5 C6 F#6 C7',percu:'timbale caisse cymbale triangle'},PERC={timbale:'C3',caisse:'D3',cymbale:'E3',triangle:'F3'},BU={},PRET={};
 const tampons=k=>BU[k]??=Promise.all(SONS[k].split(' ').map(async n=>[PERC[n]||n,await Tone.ToneAudioBuffer.fromUrl(`sons/${k==='percu'?'perc':k}-${n.replace('#','s')}.mp3`)])).then(Object.fromEntries).catch(e=>{delete BU[k];throw e});
@@ -318,7 +335,7 @@ metro:(s,el)=>{let v=L.bpm||76;el.innerHTML=`<p class="cons">${E(s.p)}</p><div c
  $('#bp').oninput=e=>{v=+e.target.value;aff()};$$('.zones button').forEach(b=>b.onclick=()=>{v=$('#bp').value=+b.dataset.b;aff()});
  $('#go').onclick=e=>boucle(e.currentTarget,v,'4n',4,(j,t)=>I.tic(t,j===0),()=>{balance=balance>0?-1:1;const b=$('#bras');if(b){b.style.transition=`transform ${60/v}s cubic-bezier(.45,0,.55,1)`;b.style.transformOrigin='200px 250px';b.style.transform=`rotate(${balance*26}deg)`}})},
 tape:(s,el)=>{let t=[];el.innerHTML=`<p class="cons">${E(s.p)}</p><div class="met"><button id="tap" class="pri" style="width:9em;height:9em;border-radius:50%;font-size:1.3em">Tape ici</button><div class="mot" id="mt" style="margin-top:.35em">…</div><div class="nb" id="nb" role="status">Tape au moins quatre fois.</div></div>`;
- $('#tap').addEventListener('pointerdown',async()=>{const n=performance.now();if(t.length&&n-t[t.length-1]>2200)t=[];t.push(n);if(t.length>8)t.shift();son().then(()=>I.tic(Tone.now()+.005,1)).catch(()=>{});if(t.length>3){const b=Math.round(60000*(t.length-1)/(n-t[0]));$('#mt').textContent=motT(b)[0];$('#nb').textContent=b+' battements par minute'}});$('#tap').onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();if(!e.repeat)$('#tap').dispatchEvent(new Event('pointerdown'))}}},
+ $('#tap').addEventListener('pointerdown',async()=>{const n=performance.now();if(t.length&&n-t[t.length-1]>2200)t=[];t.push(n);if(t.length>8)t.shift();son().then(()=>I.tic(Tone.now()+.005,0)).catch(()=>{});if(t.length>3){const b=Math.round(60000*(t.length-1)/(n-t[0]));$('#mt').textContent=motT(b)[0];$('#nb').textContent=b+' battements par minute'}});$('#tap').onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();if(!e.repeat)$('#tap').dispatchEvent(new Event('pointerdown'))}}},
 partition:(s,el)=>{let v=s.v;el.innerHTML=`<p class="cons">${E(s.p)}</p><div class="port" id="pt"></div>${curseur('bp','Tempo',s.min,s.max,v)}<div class="row ctr"><button data-b="${s.bv[0]}">Au pas de la tortue</button>${jeu('Jouer la partition','go')}<button data-b="${s.bv[1]}">Au galop</button></div><p class="sm c">${E(s.leg)}</p>`;if(s.l===4){$('[data-b]',el).textContent='Au ralenti';$$('[data-b]',el)[1].textContent='En plein vol'}
  portee('pt',s.notes,s.l,s.m);const aff=()=>{$('#bpo').textContent=motT(v)[0]+', '+v;if(window.Tone&&I)T().bpm.value=v};aff();$('#bp').oninput=e=>{v=+e.target.value;aff()};
  const joue=async b=>{if(b.classList.contains('on'))return stop();await ins('piano');if(!b.isConnected)return;stop();enJeu(b);T().bpm.value=v;const PQ=T().PPQ/s.l;let c=0;const ev=s.notes.map((n,i)=>{const o={time:c*PQ+'i',n:n[0],d:n[1],i};c+=n[1];return o});seq=new Tone.Part((t,o)=>{I.piano.triggerAttackRelease(o.n,Tone.Ticks(o.d*PQ*.92).toSeconds(),t,.75);Tone.getDraw().schedule(()=>{allume('pt',o.i)},t)},ev).start(0);T().scheduleOnce(t=>Tone.getDraw().schedule(stop,t),c*PQ+'i');T().start('+0.08')};
@@ -408,4 +425,7 @@ async function demarre(){if(window.EN_LIGNE){try{COR=JSON.parse(localStorage.get
 const go=d=>{if(d?.L&&!Object.keys(L).length)L=d.L;const h=location.hash.slice(1),su=/^(reprendre|derniere-seance)$/.test(h)?reste().suite:null;if(su&&suivi)return va(su[0],su[1],true),demarre().catch(()=>{});const i=S.findIndex(x=>x.id===cible());va(d?.k??Math.max(0,i),d?.p||0,true);demarre().catch(()=>{})};
 window.claude?.hot?.snapshot?.(()=>({L,k,p}));window.claude?.hot?.ready?window.claude.hot.ready(go):go(window.claude?.hot?.data);
 }
+
+/* bandeau de l'en-tête quand on descend */
+{const d=()=>document.documentElement.classList.toggle('def',scrollY>6);addEventListener('scroll',d,{passive:true});d()}
 </script></body></html>
